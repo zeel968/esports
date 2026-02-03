@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle Arena - BGMI & Free Fire Tournaments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="logo" onclick="navigate('landing')">
+        <div class="logo-icon">BA</div>
+        BATTLE ARENA
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a onclick="navigate('landing')" class="active">Home</a></li>
+        <li><a onclick="navigate('tournaments')">Tournaments</a></li>
+        <li><a onclick="navigate('teams')">Teams</a></li>
+        <li><a onclick="navigate('findplayers')">Find Players</a></li>
+        <li><a onclick="navigate('leaderboard')">Leaderboard</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth">
+        <button class="btn btn-secondary" onclick="navigate('login')">Login</button>
+        <button class="btn btn-primary" onclick="navigate('signup')">Sign Up</button>
+      </div>
+      <div class="nav-auth hidden" id="nav-auth-logged">
+        <button class="btn btn-secondary" onclick="navigate('profile')">My Profile</button>
+        <button class="btn btn-secondary" onclick="navigate('dashboard')">Dashboard</button>
+        <button class="btn btn-primary" onclick="logout()">Logout</button>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <ul class="nav-links">
+        <li><a onclick="navigate('landing'); closeMobileMenu()">Home</a></li>
+        <li><a onclick="navigate('tournaments'); closeMobileMenu()">Tournaments</a></li>
+        <li><a onclick="navigate('teams'); closeMobileMenu()">Teams</a></li>
+        <li><a onclick="navigate('findplayers'); closeMobileMenu()">Find Players</a></li>
+        <li><a onclick="navigate('leaderboard'); closeMobileMenu()">Leaderboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <button class="btn btn-secondary" onclick="navigate('login'); closeMobileMenu()">Login</button>
+        <button class="btn btn-primary" onclick="navigate('signup'); closeMobileMenu()">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Landing Page -->
+  <div id="page-landing" class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content fade-in">
+        <div class="hero-badge">Season 5 Now Live</div>
+        <h1>Compete. <span>Conquer.</span> Dominate.</h1>
+        <p>Join the ultimate esports battleground for BGMI and Free Fire. Compete in tournaments, build your team, and rise to glory.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="navigate('tournaments')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Browse Tournaments
+          </button>
+          <button class="btn btn-secondary" onclick="navigate('signup')">Create Account</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value">50K+</div>
+            <div class="stat-label">Active Players</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1,200+</div>
+            <div class="stat-label">Tournaments</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">$2M+</div>
+            <div class="stat-label">Prize Pool</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Choose Your Game</h2>
+          <p class="section-subtitle">Compete in tournaments for the most popular mobile battle royale games</p>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="navigate('tournaments')">
+            <div class="game-image" style="background: linear-gradient(135deg, #ff4655, #ff8f6b);">BGMI</div>
+            <div class="game-content">
+              <h3 class="game-title">Battlegrounds Mobile India</h3>
+              <p class="game-description">India's most popular battle royale game. Compete in solo, duo, or squad tournaments.</p>
+              <div class="game-stats">
+                <div class="game-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  28K Players
+                </div>
+                <div class="game-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  450 Tournaments
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="game-card" onclick="navigate('tournaments')">
+            <div class="game-image" style="background: linear-gradient(135deg, #00d4aa, #00a8ff);">FF</div>
+            <div class="game-content">
+              <h3 class="game-title">Free Fire</h3>
+              <p class="game-description">Fast-paced battle royale action. Quick matches, intense gameplay, massive rewards.</p>
+              <div class="game-stats">
+                <div class="game-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  22K Players
+                </div>
+                <div class="game-stat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  380 Tournaments
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Why Battle Arena?</h2>
+          <p class="section-subtitle">The most trusted platform for competitive mobile gaming</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">&#9889;</div>
+            <h3 class="feature-title">Instant Matchmaking</h3>
+            <p class="feature-description">Get matched with players of similar skill level within seconds. No waiting, just gaming.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#128176;</div>
+            <h3 class="feature-title">Secure Payments</h3>
+            <p class="feature-description">Fast withdrawals and secure transactions. Your winnings are always safe with us.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#127942;</div>
+            <h3 class="feature-title">Daily Tournaments</h3>
+            <p class="feature-description">Compete in hundreds of tournaments daily with prize pools ranging from free to premium.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">&#128101;</div>
+            <h3 class="feature-title">Team Management</h3>
+            <p class="feature-description">Create and manage your esports team. Recruit players and compete together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo" onclick="navigate('landing')">
+            <div class="logo-icon">BA</div>
+            BATTLE ARENA
+          </div>
+          <p class="footer-description">India's premier esports tournament platform for BGMI and Free Fire. Join thousands of gamers competing for glory and prizes.</p>
+          <div class="footer-social">
+            <div class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </div>
+            <div class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            </div>
+            <div class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a onclick="navigate('tournaments')">Tournaments</a></li>
+            <li><a onclick="navigate('teams')">Teams</a></li>
+            <li><a onclick="navigate('leaderboard')">Leaderboard</a></li>
+            <li><a onclick="navigate('signup')">Join Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Games</h4>
+          <ul>
+            <li><a onclick="navigate('tournaments')">BGMI</a></li>
+            <li><a onclick="navigate('tournaments')">Free Fire</a></li>
+            <li><a>Coming Soon</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a>Help Center</a></li>
+            <li><a>Contact Us</a></li>
+            <li><a>Terms of Service</a></li>
+            <li><a>Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 Battle Arena. All rights reserved. Play responsibly.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Login Page -->
+  <div id="page-login" class="page hidden">
+    <div class="auth-container">
+      <div class="auth-card fade-in">
+        <div class="auth-header">
+          <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+            <div class="logo-icon">BA</div>
+          </div>
+          <h1 class="auth-title">Welcome Back</h1>
+          <p class="auth-subtitle">Sign in to continue your journey</p>
+        </div>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email or Username</label>
+            <input type="text" class="form-input" placeholder="Enter your email or username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        </form>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-login">
+          <button class="social-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            GitHub
+          </button>
+        </div>
+        <div class="auth-footer">
+          Don't have an account? <a onclick="navigate('signup')">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Page -->
+  <div id="page-signup" class="page hidden">
+    <div class="auth-container">
+      <div class="auth-card fade-in">
+        <div class="auth-header">
+          <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+            <div class="logo-icon">BA</div>
+          </div>
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Join the ultimate esports battleground</p>
+        </div>
+        <form onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" placeholder="Choose a username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="Create a password" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-input" placeholder="Confirm your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+        <div class="auth-footer">
+          Already have an account? <a onclick="navigate('login')">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="page-dashboard" class="page hidden">
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Welcome back, ProGamer_2024!</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <!-- Stats Cards -->
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Total Matches</span>
+            <div class="dashboard-card-icon" style="background: rgba(255, 70, 85, 0.1); color: var(--accent-primary);">&#127918;</div>
+          </div>
+          <div class="dashboard-card-value">248</div>
+          <div class="dashboard-card-change positive">+12 this week</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Win Rate</span>
+            <div class="dashboard-card-icon" style="background: rgba(0, 212, 170, 0.1); color: var(--accent-secondary);">&#127942;</div>
+          </div>
+          <div class="dashboard-card-value">67.8%</div>
+          <div class="dashboard-card-change positive">+2.3% this month</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Total Earnings</span>
+            <div class="dashboard-card-icon" style="background: rgba(255, 215, 0, 0.1); color: var(--accent-tertiary);">&#128176;</div>
+          </div>
+          <div class="dashboard-card-value">$4,850</div>
+          <div class="dashboard-card-change positive">+$320 this week</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Global Rank</span>
+            <div class="dashboard-card-icon" style="background: rgba(255, 70, 85, 0.1); color: var(--accent-primary);">&#128200;</div>
+          </div>
+          <div class="dashboard-card-value">#156</div>
+          <div class="dashboard-card-change positive">&#8593; 23 positions</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this, 'upcoming')">Upcoming Matches</button>
+        <button class="tab-btn" onclick="switchTab(this, 'recent')">Recent Results</button>
+        <button class="tab-btn" onclick="switchTab(this, 'myteam')">My Team</button>
+      </div>
+
+      <!-- Upcoming Matches -->
+      <div id="tab-upcoming" class="tab-content">
+        <div class="match-list">
+          <div class="match-card">
+            <div class="match-teams">
+              <div class="match-team">
+                <div class="leaderboard-avatar">PG</div>
+                <span>Your Team</span>
+              </div>
+              <span class="match-vs">VS</span>
+              <div class="match-team">
+                <div class="leaderboard-avatar" style="background: linear-gradient(135deg, #00d4aa, #00a8ff);">SK</div>
+                <span>Shadow Kings</span>
+              </div>
+            </div>
+            <div>
+              <span class="match-date">Today, 8:00 PM</span>
+            </div>
+            <button class="btn btn-accent">Join Lobby</button>
+          </div>
+          <div class="match-card">
+            <div class="match-teams">
+              <div class="match-team">
+                <div class="leaderboard-avatar">PG</div>
+                <span>Your Team</span>
+              </div>
+              <span class="match-vs">VS</span>
+              <div class="match-team">
+                <div class="leaderboard-avatar" style="background: linear-gradient(135deg, #ffd700, #ff8f6b);">NX</div>
+                <span>Nova X</span>
+              </div>
+            </div>
+            <div>
+              <span class="match-date">Tomorrow, 6:00 PM</span>
+            </div>
+            <button class="btn btn-secondary">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Results (Hidden by default) -->
+      <div id="tab-recent" class="tab-content hidden">
+        <div class="match-list">
+          <div class="match-card">
+            <div class="match-teams">
+              <div class="match-team">
+                <div class="leaderboard-avatar">PG</div>
+                <span>Your Team</span>
+              </div>
+              <span class="match-vs">VS</span>
+              <div class="match-team">
+                <div class="leaderboard-avatar" style="background: linear-gradient(135deg, #ff4655, #ff8f6b);">DF</div>
+                <span>Dark Force</span>
+              </div>
+            </div>
+            <div class="match-result win">WIN - #1</div>
+            <span class="match-date">Yesterday</span>
+          </div>
+          <div class="match-card">
+            <div class="match-teams">
+              <div class="match-team">
+                <div class="leaderboard-avatar">PG</div>
+                <span>Your Team</span>
+              </div>
+              <span class="match-vs">VS</span>
+              <div class="match-team">
+                <div class="leaderboard-avatar" style="background: linear-gradient(135deg, #00d4aa, #00a8ff);">TF</div>
+                <span>Team Flash</span>
+              </div>
+            </div>
+            <div class="match-result loss">LOSS - #5</div>
+            <span class="match-date">2 days ago</span>
+          </div>
+          <div class="match-card">
+            <div class="match-teams">
+              <div class="match-team">
+                <div class="leaderboard-avatar">PG</div>
+                <span>Your Team</span>
+              </div>
+              <span class="match-vs">VS</span>
+              <div class="match-team">
+                <div class="leaderboard-avatar" style="background: linear-gradient(135deg, #ffd700, #ff8f6b);">RX</div>
+                <span>Rage X</span>
+              </div>
+            </div>
+            <div class="match-result win">WIN - #2</div>
+            <span class="match-date">3 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Team (Hidden by default) -->
+      <div id="tab-myteam" class="tab-content hidden">
+        <div class="team-card" style="max-width: 500px;">
+          <div class="team-header">
+            <div class="team-logo">PG</div>
+            <div>
+              <div class="team-name">Pro Gamers Elite</div>
+              <div class="team-tag">@progamers</div>
+            </div>
+          </div>
+          <div class="team-stats">
+            <div class="team-stat">
+              <div class="team-stat-value">168</div>
+              <div class="team-stat-label">Wins</div>
+            </div>
+            <div class="team-stat">
+              <div class="team-stat-value">80</div>
+              <div class="team-stat-label">Losses</div>
+            </div>
+            <div class="team-stat">
+              <div class="team-stat-value">$4,850</div>
+              <div class="team-stat-label">Earnings</div>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Team Members:</p>
+          <div class="team-members">
+            <div class="team-member" title="ProGamer_2024 (You)">PG</div>
+            <div class="team-member" title="ShadowKill">SK</div>
+            <div class="team-member" title="NightHawk">NH</div>
+            <div class="team-member" title="FireStorm">FS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tournaments Page -->
+  <div id="page-tournaments" class="page hidden">
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Tournaments</h1>
+        <p class="page-subtitle">Find and join competitive tournaments</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="tournament-filters">
+        <button class="filter-btn active" onclick="filterTournaments(this, 'all')">All Games</button>
+        <button class="filter-btn" onclick="filterTournaments(this, 'bgmi')">BGMI</button>
+        <button class="filter-btn" onclick="filterTournaments(this, 'freefire')">Free Fire</button>
+        <button class="filter-btn" onclick="filterTournaments(this, 'live')">Live Now</button>
+      </div>
+      <div class="tournaments-grid" id="tournaments-list">
+        <!-- Tournaments will be populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Teams Page -->
+  <div id="page-teams" class="page hidden">
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Teams</h1>
+        <p class="page-subtitle">Discover top performing esports teams</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="teams-grid" id="teams-list">
+        <!-- Teams will be populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Profile Page -->
+  <div id="page-profile" class="page hidden">
+    <div class="page-content" style="padding-top: 100px;">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-banner">
+          <div class="profile-avatar-wrapper">
+            <div class="profile-avatar">PG</div>
+          </div>
+        </div>
+        <div class="profile-info-main">
+          <div class="profile-name-row">
+            <div>
+              <h1 class="profile-name">ProGamer_2024</h1>
+              <div class="profile-badges">
+                <span class="profile-badge badge-lft">Looking for Team</span>
+                <span class="profile-badge badge-verified">Verified</span>
+                <span class="profile-badge badge-pro">Pro Player</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="navigate('editprofile')">Edit Profile</button>
+          </div>
+          <div class="profile-meta">
+            <span class="profile-meta-item">&#128205; Mumbai, India</span>
+            <span class="profile-meta-item">&#128197; Joined Jan 2024</span>
+            <span class="profile-meta-item">&#127942; Rank #156</span>
+            <span class="profile-meta-item">&#128483; English, Hindi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <!-- Left Column -->
+        <div class="profile-left">
+          <!-- Bio Section -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#128221; About Me</h3>
+            <p class="bio-text">Competitive BGMI and Free Fire player with 3+ years of experience. Former member of Team Velocity. Looking for a serious squad to compete in tournaments. I specialize as an IGL and entry fragger. Available for scrims and tournaments on weekday evenings and weekends.</p>
+          </div>
+
+          <!-- BGMI Stats -->
+          <div class="profile-section">
+            <h3 class="profile-section-title" style="color: var(--accent-primary);">&#127918; BGMI Statistics</h3>
+            <div class="game-stats-grid">
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">248</div>
+                <div class="game-stat-card-label">Matches</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">168</div>
+                <div class="game-stat-card-label">Wins</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">67.8%</div>
+                <div class="game-stat-card-label">Win Rate</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">1,245</div>
+                <div class="game-stat-card-label">Total Kills</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">5.02</div>
+                <div class="game-stat-card-label">K/D Ratio</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value">312</div>
+                <div class="game-stat-card-label">Avg Damage</div>
+              </div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Preferred Roles:</h4>
+              <div class="role-tags">
+                <span class="role-tag primary">IGL (In-Game Leader)</span>
+                <span class="role-tag">Entry Fragger</span>
+                <span class="role-tag">Assaulter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Free Fire Stats -->
+          <div class="profile-section">
+            <h3 class="profile-section-title" style="color: var(--accent-secondary);">&#128293; Free Fire Statistics</h3>
+            <div class="game-stats-grid">
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">156</div>
+                <div class="game-stat-card-label">Matches</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">98</div>
+                <div class="game-stat-card-label">Wins</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">62.8%</div>
+                <div class="game-stat-card-label">Win Rate</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">892</div>
+                <div class="game-stat-card-label">Total Kills</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">4.85</div>
+                <div class="game-stat-card-label">K/D Ratio</div>
+              </div>
+              <div class="game-stat-card">
+                <div class="game-stat-card-value" style="color: var(--accent-secondary);">285</div>
+                <div class="game-stat-card-label">Avg Damage</div>
+              </div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Preferred Roles:</h4>
+              <div class="role-tags">
+                <span class="role-tag primary">Rusher</span>
+                <span class="role-tag">Support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tournament History -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#127942; Tournament History</h3>
+            <div class="match-list">
+              <div class="match-card">
+                <div>
+                  <div style="font-weight: 600;">BGMI Pro League Season 4</div>
+                  <div style="color: var(--text-muted); font-size: 0.85rem;">Team Velocity - Squad</div>
+                </div>
+                <div class="match-result win">#3 Finish</div>
+                <div style="color: var(--accent-tertiary); font-family: 'Orbitron', sans-serif;">$1,200</div>
+              </div>
+              <div class="match-card">
+                <div>
+                  <div style="font-weight: 600;">Free Fire Champions Cup</div>
+                  <div style="color: var(--text-muted); font-size: 0.85rem;">Solo Entry</div>
+                </div>
+                <div class="match-result win">#1 Winner</div>
+                <div style="color: var(--accent-tertiary); font-family: 'Orbitron', sans-serif;">$500</div>
+              </div>
+              <div class="match-card">
+                <div>
+                  <div style="font-weight: 600;">BGMI Rookie Championship</div>
+                  <div style="color: var(--text-muted); font-size: 0.85rem;">Team Velocity - Squad</div>
+                </div>
+                <div class="match-result win">#5 Finish</div>
+                <div style="color: var(--accent-tertiary); font-family: 'Orbitron', sans-serif;">$250</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="profile-right">
+          <!-- Looking for Team Status -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#128269; Team Status</h3>
+            <div class="availability-indicator" style="margin-bottom: 1rem;">
+              <span class="availability-dot available"></span>
+              <span style="color: var(--success); font-weight: 600;">Looking for Team</span>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+              Open to joining a competitive team for BGMI and Free Fire tournaments. Prefer serious teams only.
+            </div>
+            <button class="btn btn-accent" style="width: 100%;">Invite to Team</button>
+          </div>
+
+          <!-- Availability -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#128337; Availability</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <div class="availability-indicator">
+                <span style="flex: 1;">Weekday Evenings</span>
+                <span class="availability-dot available"></span>
+              </div>
+              <div class="availability-indicator">
+                <span style="flex: 1;">Weekday Mornings</span>
+                <span class="availability-dot unavailable"></span>
+              </div>
+              <div class="availability-indicator">
+                <span style="flex: 1;">Weekends</span>
+                <span class="availability-dot available"></span>
+              </div>
+              <div class="availability-indicator">
+                <span style="flex: 1;">Late Night</span>
+                <span class="availability-dot busy"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Device & Setup -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#128241; Device & Setup</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-secondary); font-size: 0.9rem;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>Device</span>
+                <span style="color: var(--text-primary);">iPhone 15 Pro Max</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Control</span>
+                <span style="color: var(--text-primary);">4 Finger Claw</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Gyroscope</span>
+                <span style="color: var(--text-primary);">Always On</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Internet</span>
+                <span style="color: var(--text-primary);">WiFi (100 Mbps)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="profile-section">
+            <h3 class="profile-section-title">&#128231; Contact & Social</h3>
+            <div class="contact-links">
+              <a class="contact-link" href="#">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                ProGamer#2024
+              </a>
+              <a class="contact-link" href="#">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                @progamer_2024
+              </a>
+              <a class="contact-link" href="#">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                ProGamer Gaming
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find Players Page -->
+  <div id="page-findplayers" class="page hidden">
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Find Players</h1>
+        <p class="page-subtitle">Discover talented players for your team or find your next squad</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="players-filters">
+        <select class="filter-select" id="filter-game" onchange="filterPlayers()">
+          <option value="all">All Games</option>
+          <option value="bgmi">BGMI</option>
+          <option value="freefire">Free Fire</option>
+        </select>
+        <select class="filter-select" id="filter-role" onchange="filterPlayers()">
+          <option value="all">All Roles</option>
+          <option value="igl">IGL</option>
+          <option value="fragger">Entry Fragger</option>
+          <option value="assaulter">Assaulter</option>
+          <option value="support">Support</option>
+          <option value="sniper">Sniper</option>
+        </select>
+        <select class="filter-select" id="filter-status" onchange="filterPlayers()">
+          <option value="all">All Status</option>
+          <option value="lft">Looking for Team</option>
+          <option value="inteam">In a Team</option>
+        </select>
+        <select class="filter-select" id="filter-skill" onchange="filterPlayers()">
+          <option value="all">All Skill Levels</option>
+          <option value="pro">Pro</option>
+          <option value="semi-pro">Semi-Pro</option>
+          <option value="amateur">Amateur</option>
+        </select>
+      </div>
+      <div class="players-grid" id="players-list">
+        <!-- Players will be populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Page -->
+  <div id="page-leaderboard" class="page hidden">
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Leaderboard</h1>
+        <p class="page-subtitle">Top players this season</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="tournament-filters">
+        <button class="filter-btn active" onclick="filterLeaderboard(this, 'all')">All Time</button>
+        <button class="filter-btn" onclick="filterLeaderboard(this, 'weekly')">This Week</button>
+        <button class="filter-btn" onclick="filterLeaderboard(this, 'monthly')">This Month</button>
+      </div>
+      <div class="dashboard-card" style="overflow: hidden; padding: 0;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Matches</th>
+              <th>Kills</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Leaderboard will be populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
