@@ -1,0 +1,92 @@
+[
+  {
+    "rank": 1,
+    "name": "SouLMortal",
+    "avatar": "SM",
+    "team": "Team SouL",
+    "matches": 342,
+    "kills": 1245,
+    "points": 28450
+  },
+  {
+    "rank": 2,
+    "name": "Jonathan",
+    "avatar": "JO",
+    "team": "GodLike Esports",
+    "matches": 328,
+    "kills": 1180,
+    "points": 26820
+  },
+  {
+    "rank": 3,
+    "name": "ScoutOP",
+    "avatar": "SC",
+    "team": "Team XSpark",
+    "matches": 315,
+    "kills": 1120,
+    "points": 25100
+  },
+  {
+    "rank": 4,
+    "name": "Mavi",
+    "avatar": "MV",
+    "team": "Orange Rock",
+    "matches": 298,
+    "kills": 1050,
+    "points": 23680
+  },
+  {
+    "rank": 5,
+    "name": "Neyoo",
+    "avatar": "NY",
+    "team": "GodLike Esports",
+    "matches": 285,
+    "kills": 998,
+    "points": 22450
+  },
+  {
+    "rank": 6,
+    "name": "Zgod",
+    "avatar": "ZG",
+    "team": "TSM Entity",
+    "matches": 276,
+    "kills": 945,
+    "points": 21200
+  },
+  {
+    "rank": 7,
+    "name": "ClutchGod",
+    "avatar": "CG",
+    "team": "GodLike Esports",
+    "matches": 268,
+    "kills": 920,
+    "points": 20100
+  },
+  {
+    "rank": 8,
+    "name": "Owais",
+    "avatar": "OW",
+    "team": "Fnatic India",
+    "matches": 255,
+    "kills": 885,
+    "points": 19250
+  },
+  {
+    "rank": 9,
+    "name": "Ronak",
+    "avatar": "RN",
+    "team": "Team SouL",
+    "matches": 248,
+    "kills": 862,
+    "points": 18600
+  },
+  {
+    "rank": 10,
+    "name": "Viper",
+    "avatar": "VP",
+    "team": "Team SouL",
+    "matches": 240,
+    "kills": 840,
+    "points": 17950
+  }
+]

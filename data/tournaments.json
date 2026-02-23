@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "BGMI Pro League Season 5",
+    "game": "bgmi",
+    "status": "live",
+    "prize": "₹5,00,000",
+    "slots": "48/50",
+    "date": "Jan 27, 2026",
+    "time": "8:00 PM",
+    "description": "The most prestigious BGMI tournament with top teams competing for glory and massive prize pool."
+  },
+  {
+    "id": 2,
+    "title": "Free Fire Champions Cup",
+    "game": "freefire",
+    "status": "upcoming",
+    "prize": "₹2,50,000",
+    "slots": "32/50",
+    "date": "Jan 28, 2026",
+    "time": "6:00 PM",
+    "description": "High-stakes Free Fire championship featuring the best squads in the region."
+  },
+  {
+    "id": 3,
+    "title": "BGMI Rookie Championship",
+    "game": "bgmi",
+    "status": "upcoming",
+    "prize": "₹50,000",
+    "slots": "45/100",
+    "date": "Jan 29, 2026",
+    "time": "7:00 PM",
+    "description": "Perfect for new players to showcase their skills and earn their first prize pool."
+  },
+  {
+    "id": 4,
+    "title": "Free Fire Weekly Showdown",
+    "game": "freefire",
+    "status": "live",
+    "prize": "₹1,00,000",
+    "slots": "50/50",
+    "date": "Jan 27, 2026",
+    "time": "9:00 PM",
+    "description": "Weekly Free Fire tournament with quick rounds and exciting fast-paced gameplay."
+  },
+  {
+    "id": 5,
+    "title": "BGMI Squad Wars",
+    "game": "bgmi",
+    "status": "upcoming",
+    "prize": "₹3,00,000",
+    "slots": "20/50",
+    "date": "Jan 30, 2026",
+    "time": "8:30 PM",
+    "description": "Squad-based BGMI tournament with tactical gameplay and strategic team coordination."
+  },
+  {
+    "id": 6,
+    "title": "Free Fire Solo Royale",
+    "game": "freefire",
+    "status": "completed",
+    "prize": "₹75,000",
+    "slots": "100/100",
+    "date": "Jan 25, 2026",
+    "time": "7:00 PM",
+    "description": "Solo player tournament for Free Fire enthusiasts. Final results now available."
+  }
+]

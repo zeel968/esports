@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Team SouL",
+    "tag": "@teamsoul",
+    "logo": "TS",
+    "wins": 245,
+    "losses": 55,
+    "earnings": "$125,000",
+    "members": ["SC", "MO", "RO", "VK"],
+    "founded": "2018"
+  },
+  {
+    "id": 2,
+    "name": "GodLike Esports",
+    "tag": "@godlike",
+    "logo": "GL",
+    "wins": 220,
+    "losses": 80,
+    "earnings": "$98,500",
+    "members": ["JO", "CL", "GI", "NY"],
+    "founded": "2019"
+  },
+  {
+    "id": 3,
+    "name": "Team XSpark",
+    "tag": "@xspark",
+    "logo": "XS",
+    "wins": 198,
+    "losses": 72,
+    "earnings": "$87,200",
+    "members": ["SC", "SP", "SI", "MA"],
+    "founded": "2020"
+  },
+  {
+    "id": 4,
+    "name": "Orange Rock",
+    "tag": "@orangerock",
+    "logo": "OR",
+    "wins": 185,
+    "losses": 85,
+    "earnings": "$76,800",
+    "members": ["MI", "AK", "GH", "OW"],
+    "founded": "2019"
+  },
+  {
+    "id": 5,
+    "name": "TSM Entity",
+    "tag": "@tsmentity",
+    "logo": "TE",
+    "wins": 175,
+    "losses": 95,
+    "earnings": "$68,400",
+    "members": ["JO", "NE", "CL", "ZG"],
+    "founded": "2021"
+  },
+  {
+    "id": 6,
+    "name": "Fnatic India",
+    "tag": "@fnaticindia",
+    "logo": "FN",
+    "wins": 168,
+    "losses": 92,
+    "earnings": "$62,100",
+    "members": ["OW", "RO", "TA", "AS"],
+    "founded": "2020"
+  }
+]
